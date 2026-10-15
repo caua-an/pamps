@@ -1,0 +1,56 @@
+Metadata-Version: 2.4
+Name: pamps
+Version: 0.1.0
+Summary: Pamps is a social posting app
+Home-page: pamps.io
+Author: Melon Husky
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+Requires-Dist: alembic==1.20.0
+Requires-Dist: annotated-doc==0.0.5
+Requires-Dist: annotated-types==0.8.0
+Requires-Dist: anyio==4.15.1
+Requires-Dist: bcrypt==5.0.0
+Requires-Dist: cffi==2.1.1
+Requires-Dist: click==8.5.0
+Requires-Dist: cryptography==50.0.2
+Requires-Dist: dynaconf==3.3.5
+Requires-Dist: ecdsa==0.19.2
+Requires-Dist: fastapi==0.143.1
+Requires-Dist: h11==0.16.0
+Requires-Dist: idna==3.20
+Requires-Dist: jinja2==3.1.6
+Requires-Dist: mako==1.4.3
+Requires-Dist: markdown-it-py==4.2.0
+Requires-Dist: markupsafe==3.0.4
+Requires-Dist: mdurl==0.1.2
+Requires-Dist: opentelemetry-api==1.45.1
+Requires-Dist: passlib[bcrypt]==1.7.4
+Requires-Dist: psycopg2-binary==2.9.13
+Requires-Dist: pyasn1==0.6.4
+Requires-Dist: pycparser==3.11
+Requires-Dist: pydantic==2.14.1
+Requires-Dist: pydantic-core==2.50.1
+Requires-Dist: pygments==2.21.0
+Requires-Dist: python-jose[cryptography]==3.5.0
+Requires-Dist: python-multipart==0.0.32
+Requires-Dist: rich==15.0.0
+Requires-Dist: rsa==4.9.1
+Requires-Dist: shellingham==1.5.4
+Requires-Dist: six==1.17.0
+Requires-Dist: sqlalchemy==2.1.4
+Requires-Dist: sqlmodel==0.0.48
+Requires-Dist: starlette==1.8.0
+Requires-Dist: typer==0.27.3
+Requires-Dist: typing-extensions==4.16.0
+Requires-Dist: typing-inspection==0.4.4
+Requires-Dist: uvicorn==0.54.0
+Dynamic: author
+Dynamic: description
+Dynamic: description-content-type
+Dynamic: home-page
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
+
+Pamps is a social posting app
