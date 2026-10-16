@@ -1,0 +1,15 @@
+# orm: sqlmodel
+from sqlmodel import Field, SQLModel
+
+from typing import Optional
+
+# modelo da tabela USER
+class User(SQLModel, table=True):
+    
+    id: Optional[int] = Field(default=None, primary_key=True)
+    email: str = Field(unique=True, nullable=False)
+    username: str = Field(unique=True, nullable=False)
+    # por enquanto nao vai ter upload de img, avatar vai ser um url 
+    avatar: Optional[str] = None
+    bio: Optional[str] = None
+    password: str = Field(nullable=False)

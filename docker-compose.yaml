@@ -8,7 +8,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      PAMPS_DB__uri: "postgresql://postgres:postgres@db:5432/${PAMPS_DB:-pamps}"
+      PAMPS_DB__uri: "postgresql+psycopg2://postgres:postgres@db:5432/${PAMPS_DB:-pamps}"
       PAMPS_DB__connect_args: "{}"
     volumes:
       - .:/home/app/api
