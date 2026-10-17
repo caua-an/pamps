@@ -3,6 +3,7 @@ from rich.console import Console
 from rich.table import Table
 from sqlmodel import Session, select
 
+from .security import get_password_hased
 from .config import settings
 from .db import engine
 from .models import User
@@ -50,5 +51,16 @@ def user_list():
             table.add_row(user.username, user.email)
     
     Console().print(table)
-    
-    
+
+@main.command()
+def create_user(email:str, username:str, password:str):
+    """ Create users"""    
+    with Session(engine) as session:
+        
+        user = User(email=email, username=username, password=get_password_hased(password))
+        session.add(user)
+        session.commit()
+        session.refresh(user)
+        typer.echo(f"Created {username} user")
+        return user
+        
