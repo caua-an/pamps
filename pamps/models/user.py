@@ -2,6 +2,7 @@
 from sqlmodel import Field, SQLModel
 from pamps.security import HashedPassword
 from typing import Optional
+from pydantic import BaseModel
 
 # modelo da tabela USER
 class User(SQLModel, table=True):
@@ -13,3 +14,20 @@ class User(SQLModel, table=True):
     avatar: Optional[str] = None
     bio: Optional[str] = None
     password: str 
+    
+    
+    
+class UserResponse(BaseModel):
+    
+    username: str
+    avatar: Optional[str] = None
+    bio: Optional[str] = None
+    
+    
+class UserRequest(BaseModel):
+    
+    username: str
+    email: str
+    password: str
+    avatar: Optional[str] = None
+    bio: Optional[str] = None
