@@ -46,4 +46,39 @@ def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -
     encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
     
     return encoded_jwt
+
+def create_refresh_token(data:dict, expires_delta: Optional[timedelta] = None) -> str:
+    """ Da refresh em um token expirado """
+    
+    to_encode = data.copy()
+    
+    if expires_delta:
+        expire = datetime.now(datetime.timezone.utc) + expires_delta
+    else:
+        expire = datetime.now(datetime.timezone.utc) + timedelta(minutes=15)
+
+    to_encode.update({"exp": expire, "scope":"refresh_token"})
+    
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    
+    return encoded_jwt
+
+def authenticate_user(get_user: Callable, username:str, password: str) -> Union[User, bool]:
+    """ Autentica o user"""
+    user = get_user(username)
+    
+    if not user:
+        return False
+    if not verify_password(password, user.password):
+        return False
+    
+    return user
+
+def get_user(username) -> Optional[User]:
+    """ Get user do DB"""
+    
+    query = select(User).where(User.username == username)
+    
+    with Session(engine) as session:
+        return session.exec(query).first()    
     
