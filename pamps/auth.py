@@ -82,3 +82,39 @@ def get_user(username) -> Optional[User]:
     with Session(engine) as session:
         return session.exec(query).first()    
     
+def get_current_user(token: str = Depends(oauth2_scheme), request: Request = None, fresh=False) -> User:
+    """ Get user pela auth"""
+    
+    credentials_exception = HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,
+                                          detail="Could not validate credentials",
+                                          headers={"WWW-Authenticate" : "Bearer"}
+                                          )
+    if request:
+        if authorization := request.headers.get("authorization"):
+            try:
+                token = authorization.split[" "][1]
+            except IndexError:
+                raise credentials_exception
+    
+    
+    try:
+        payload = jwt.decode(token=, SECRET_KEY, algorithms=[ALGORITHM])
+        username : str = payload.get("sub") 
+        
+        if username is None:
+            raise credentials_exception
+        token_data = TokenData(username=username)
+        
+        
+    except JWTError:
+        raise credentials_exception
+    
+    
+    user = get_user(username=token_data.username)
+    if user is None:
+        raise credentials_exception
+    if fresh and (not payload["fresh"] and not user.superuser):
+        raise credentials_exception
+    
+    return user
+        
