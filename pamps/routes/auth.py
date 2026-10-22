@@ -50,5 +50,28 @@ async def login_for_access_token(form_data : OAuth2PasswordBearer = Depends(),):
         "refresh_token": refresh_token,
         "token_type": "bearer",
     }
+
+@router.post("/refresh_token", response_model=Token)
+async def refresh_token(form_data: RefreshToken):
+    user = await validate_token(token=form_data.refresh_token)
+    
+    access_token_expires = timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+    access_token = create_access_token(
+        data={"sub": user.username, "fresh": True},
+        expires_delta=access_token_expires,
+    )
+    
+    refresh_token_expires = timedelta(minutes=REFRESH_TOKEN_EXPIRE_MINUTES)
+    refresh_token = create_refresh_token(
+        data={"sub": user.username},
+        expires_delta=refresh_token_expires,
+    )
+    
+    return {
+        "access_token": access_token,
+        "refresh_token": refresh_token,
+        "token_type": "bearer",
+    }
+
     
     
